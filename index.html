@@ -1,0 +1,303 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Watch Amazon, Best Buy, Walmart and Target for unusually low prices while you browse."><title>Scout price monitor</title><style>:root{color-scheme:dark;--bg:#090a0a;--panel:#121313;--raised:#181919;--line:#2c2d2c;--text:#f1f1ef;--muted:#a5a6a3;--subtle:#777a77;--accent:#c0d0c2;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #d9e2d9;outline-offset:3px}a{color:inherit}.skip{position:absolute;top:8px;left:8px;z-index:10;transform:translateY(-160%);padding:10px;background:#f1f1ef;color:#111}.skip:focus{transform:translateY(0)}header{border-bottom:1px solid #202121}.top{max-width:1416px;margin:auto;min-height:76px;padding:0 40px;display:flex;align-items:center;gap:16px}.brand{font-size:16px;font-weight:600;letter-spacing:-.025em}.brand span{color:#868a86;font-weight:400}.top-divider{width:1px;height:18px;background:var(--line)}.badge,.right{font-size:12px;color:var(--muted)}.right{margin-left:auto;display:flex;align-items:center;gap:8px}.dot{width:6px;height:6px;border-radius:50%;background:#b3c8b8}.topnote{color:var(--subtle)}main{max-width:1416px;margin:auto;padding:48px 40px 40px}.hero{display:flex;justify-content:space-between;gap:32px;align-items:end}.eyebrow{font-size:12px;color:var(--muted);letter-spacing:.02em}.eyebrow:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#b3c8b8;margin-right:8px;vertical-align:2px}h1{font-size:clamp(36px,4vw,50px);font-weight:500;letter-spacing:-.055em;line-height:1.06;margin:16px 0 12px}h1 span{color:#9fa8a0}.sub{max-width:500px;margin:0;color:var(--muted);line-height:1.6;font-size:15px}.actions{display:flex;gap:8px;flex-wrap:wrap}button,.button{border:1px solid #373937;border-radius:9px;background:#181919;color:var(--text);padding:11px 16px;min-height:44px;font-weight:500;text-decoration:none;transition:background 180ms var(--ease),border-color 180ms var(--ease),transform 180ms var(--ease)}button:hover,.button:hover{background:#252725;border-color:#585b58}button:active{transform:translateY(1px)}button:disabled{opacity:.55;cursor:wait}.primary{background:#e6e9e3;color:#171917;border-color:#e6e9e3}.primary:hover{background:#fff;border-color:#fff}.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:36px}.stat{padding:22px 24px 22px 0;min-width:0}.stat+.stat{padding-left:24px;border-left:1px solid var(--line)}.stat label{color:var(--muted);font-size:13px}.stat strong{display:block;font-weight:500;font-size:24px;letter-spacing:-.035em;margin-top:5px;line-height:1.25;font-variant-numeric:tabular-nums}.stat small{font-size:12px;color:var(--subtle)}.layout{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:40px;margin-top:40px;align-items:start}.section-head{display:flex;justify-content:space-between;gap:16px;align-items:end;margin-bottom:20px}h2{font-size:20px;font-weight:500;letter-spacing:-.025em;margin:0}h3{font-size:15px;font-weight:500;margin:0}.section-head p,.muted{margin:5px 0 0;color:var(--muted);font-size:13px}.filter{display:flex;gap:4px;padding:4px;background:#111212;border:1px solid #262726;border-radius:10px;flex-shrink:0}.filter button{min-height:34px;padding:6px 12px;border:0;background:transparent;color:#a4a5a2;font-size:12px}.filter button.active{background:#292b29;color:#f4f4f1}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:var(--panel);border:1px solid #292b29;border-radius:14px;overflow:hidden;display:grid;grid-template-columns:96px minmax(0,1fr);min-width:0;transition:border-color 180ms var(--ease),background 180ms var(--ease)}.card:hover,.card:focus-within{border-color:#555a55;background:#171917}.photo{height:100%;min-height:186px;background:#c5c7c2;display:grid;place-items:center;padding:12px;overflow:hidden}.photo img{height:100%;max-height:150px;width:100%;object-fit:contain;mix-blend-mode:multiply}.placeholder{color:#565c56;text-align:center;font-size:12px}.cardbody{padding:16px;min-width:0;display:flex;flex-direction:column}.cardtop{display:flex;justify-content:space-between;gap:8px;align-items:center}.tag{color:#c6d5c7;font-size:12px;font-weight:500;font-variant-numeric:tabular-nums}.cardtop .muted{margin:0;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cardtitle{font-size:14px;line-height:1.4;height:2.8em;overflow:hidden;margin:10px 0 12px;color:#e4e5e2}.prices{display:flex;align-items:baseline;gap:8px;margin-top:auto;font-variant-numeric:tabular-nums}.price{font-size:19px;font-weight:550;letter-spacing:-.03em}.old{color:#8c8e8a;text-decoration:line-through;font-size:12px}.meta{color:#aeb0ac;font-size:12px;line-height:1.4;margin:4px 0 10px}.card a{color:#d1d4cf;font-size:12px;text-decoration:none;align-self:start;border-bottom:1px solid #747a74;transition:border-color 180ms var(--ease),color 180ms var(--ease)}.card a:hover{color:#fff;border-color:#fff}.panel{background:var(--panel);border:1px solid #292b29;border-radius:14px;padding:20px;margin-bottom:12px}.panel h3{margin-bottom:8px}.panel p{font-size:13px;line-height:1.6;color:var(--muted);margin:8px 0}.panel label{display:block;color:#b7bab5;font-size:12px;margin:20px 0 8px}input{width:100%;min-width:0;background:#0c0d0c;border:1px solid #353735;border-radius:8px;color:#f5f5f2;padding:10px 12px;min-height:44px;transition:border-color 160ms var(--ease)}input:hover{border-color:#606460}.panel button{margin-top:16px;width:100%}.keywords{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}.chip{background:#202220;border:1px solid #313431;border-radius:6px;padding:4px 8px;font-size:12px;color:#c6c9c4}.statusbox{color:#c5d3c6;font-size:13px;line-height:1.6;overflow-wrap:anywhere}.statusbox.error{color:#d5b3a1}.empty{grid-column:1/-1;padding:72px 24px;text-align:center;border:1px dashed #343734;border-radius:14px;background:#101110}.empty .icon{font-size:22px;color:#a7b8a8}.empty h3{margin:12px 0 4px}.empty p{color:var(--muted);max-width:360px;margin:auto;font-size:13px}.foot{display:flex;justify-content:space-between;gap:24px;margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:#929590;font-size:12px;line-height:1.6}.foot p{margin:0;max-width:660px}.foot a{color:#b8bbb7}.foot-mark{white-space:nowrap}#message{font-size:12px;color:#c9d6c8;min-height:20px;margin-top:8px}.intro{animation:settle 500ms var(--ease) both}@keyframes settle{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}@media(max-width:1050px){.layout{gap:24px;grid-template-columns:minmax(0,1fr) 272px}.cards{grid-template-columns:1fr}.card{grid-template-columns:96px minmax(0,1fr)}}@media(max-width:720px){.top{padding:0 20px;min-height:64px}.topnote,.top-divider{display:none}main{padding:44px 20px 32px}.hero{align-items:start;flex-direction:column;gap:24px}.hero .actions{width:100%}.stats{grid-template-columns:1fr 1fr;margin-top:36px}.stat{padding:18px 12px 18px 0}.stat+.stat{padding-left:16px}.stat:nth-child(3){border-left:0;border-top:1px solid var(--line);padding-left:0}.stat:nth-child(4){border-top:1px solid var(--line)}.layout{grid-template-columns:1fr;margin-top:40px;gap:28px}.section-head{align-items:start;flex-direction:column}.side{display:contents}.side .panel:first-child{order:-1}.side .panel:last-child{order:1}.panel{margin:0}.foot{flex-direction:column}}@media(max-width:500px){.right{font-size:11px}.badge{display:none}.side{grid-template-columns:1fr}.card{grid-template-columns:84px minmax(0,1fr)}.photo{min-height:176px}.cardbody{padding:14px}.cardtop .muted{max-width:80px}.stat strong{font-size:21px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+fieldset.store-options{border:0;padding:0;margin:20px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}fieldset.store-options legend{font-size:12px;color:#b7bab5;margin-bottom:8px}.panel .store-options label{display:flex;align-items:center;gap:8px;margin:0;padding:8px;border:1px solid #353735;border-radius:8px;cursor:pointer;min-height:40px}.store-options input{width:16px;min-height:16px;height:16px;margin:0;padding:0;accent-color:#c0d0c2}.store-options label:has(input:checked){background:#202420;border-color:#6a756b}.store-status{border-top:1px solid #303330;padding:14px 0}.store-status-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px}.store-status-head strong{font-weight:500;color:#e1e4df}.store-status-head span{color:#acbfad}.store-status-head .store-error{color:#d5b3a1}.panel .store-status p{font-size:12px;overflow-wrap:anywhere}.store-status a{font-size:12px;text-underline-offset:3px;color:#b7bdb5}fieldset:disabled{opacity:.6}</style></head><body><a class="skip" href="#results">Skip to results</a><header><div class="top"><div class="brand">scout</div><div class="badge">Price monitor</div><div class="right"><span class="dot" aria-hidden="true"></span><span>Watching in this browser</span><span class="topnote">· US stores</span></div></div></header><main class="intro"><section class="hero"><div><div class="eyebrow">A closer look at price drops</div><h1>Good prices,<br><span>worth noticing.</span></h1><p class="sub">A quiet watch for unusually low prices across your favorite stores. Your searches are checked every minute while this page is open.</p></div><div class="actions"><button id="scan" class="primary">Check now</button><button id="notify">Enable alerts</button></div></section><section class="stats" aria-label="Monitor overview"><div class="stat"><label>Potential deals</label><strong id="dealCount">—</strong><small>above your threshold</small></div><div class="stat"><label>Products seen</label><strong id="productCount">—</strong><small>in saved searches</small></div><div class="stat"><label>Last successful check</label><strong id="lastSuccess">—</strong><small id="lastAttempt">waiting for first check</small></div><div class="stat"><label>Check interval</label><strong>60 sec</strong><small>while this page is open</small></div></section><div class="layout"><section id="results" aria-labelledby="results-title"><div class="section-head"><div><h2 id="results-title">Price drops</h2><p>Highest price first · Compared with a reference or earlier observation</p></div><div class="filter" aria-label="Deal filter"><button class="active" data-filter="deals">Deals</button><button data-filter="all">All products</button></div></div><div class="cards" id="cards"></div></section><aside class="side"><div class="panel"><h3>Watch settings</h3><p>Choose your stores and what to watch</p><form id="settings"><fieldset class="store-options"><legend>Stores</legend><label><input type="checkbox" name="store" value="amazon" checked><span>Amazon</span></label><label><input type="checkbox" name="store" value="bestbuy" checked><span>Best Buy</span></label><label><input type="checkbox" name="store" value="walmart" checked><span>Walmart</span></label><label><input type="checkbox" name="store" value="target" checked><span>Target</span></label></fieldset><label for="searches">Search terms · up to 8</label><input id="searches" placeholder="TV, headphones, laptop" required><label for="threshold">Minimum price drop (%)</label><input id="threshold" type="number" min="1" max="95" required><label for="targetStore">Target store number (optional)</label><input id="targetStore" inputmode="numeric" pattern="[0-9]{1,6}" maxlength="6" placeholder="Use the store supplied by Target"><p>Target prices show their pricing store number</p><p>Walmart matches TV, computer, and headphone category pages by title. Other searches may be blocked.</p><button type="submit">Save settings</button><div id="message" role="status"></div></form></div><div class="panel"><h3>Monitor status</h3><div id="status" class="statusbox" role="status">Starting the browser monitor…</div><div class="keywords" id="keywords"></div><div id="storeStatus" class="store-statuses"></div><p>Public search pages pass through cors.dev. Target also sends its anonymous storefront identifier through the relay. Stores may block requests.</p><p>Check the seller, condition, shipping, and final price at the store before buying.</p></div></aside></div><footer class="foot"><p>Scout is independent and is not affiliated with these retailers. Prices and availability can change. A price drop is not proof of a mistake.</p><span class="foot-mark">scout</span></footer></main>
+<script>
+const $ = id => document.getElementById(id);
+const STORE = 'scout-multistore-v1', LEGACY_STORE = 'deal-scout-static-v1';
+const RELAY = 'https://proxy.cors.dev/', PERIOD = 60000;
+const retailers = {
+  amazon: { name: 'Amazon', base: 'https://www.amazon.com', search: q => 'https://www.amazon.com/s?k=' + encodeURIComponent(q), parse: parseAmazon },
+  bestbuy: { name: 'Best Buy', base: 'https://www.bestbuy.com', search: q => 'https://www.bestbuy.com/site/searchpage.jsp?st=' + encodeURIComponent(q), parse: parseBestBuy },
+  walmart: { name: 'Walmart', base: 'https://www.walmart.com', search: q => 'https://www.walmart.com/search?q=' + encodeURIComponent(q), parse: parseWalmart },
+  target: { name: 'Target', base: 'https://www.target.com', search: q => 'https://www.target.com/s/' + encodeURIComponent(q), parse: parseTarget }
+};
+const defaults = { searches: ['television', 'laptop', 'headphones'], stores: Object.keys(retailers), minDiscount: 35, products: {}, lastScan: null, lastSuccess: null, storeStatus: {}, targetStore: '', status: 'Ready to check prices' };
+let state, filter = 'deals', editing = false, running = false, notified = new Set();
+try {
+  const raw = localStorage.getItem(STORE) || localStorage.getItem(LEGACY_STORE);
+  state = { ...structuredClone(defaults), ...JSON.parse(raw || '{}') };
+} catch { state = structuredClone(defaults); }
+state.stores = Array.isArray(state.stores) ? state.stores.filter(id => retailers[id]) : Object.keys(retailers);
+state.products = Object.fromEntries(Object.values(state.products || {}).filter(p => p && Number.isFinite(p.price)).map(p => {
+  const store = retailers[p.store] ? p.store : 'amazon', id = String(p.id || p.asin || '');
+  return [store + ':' + id, { ...p, id, store }];
+}));
+state.storeStatus = {};
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const money = n => '$' + Number(n).toFixed(2);
+const when = t => t ? new Date(t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : 'Never';
+const age = t => t ? new Date(t).toLocaleString() : 'Never';
+const matches = p => state.stores.includes(p.store) && state.searches.some(q => (p.queries || [p.query]).includes(q));
+function save() {
+  try { localStorage.setItem(STORE, JSON.stringify(state)); }
+  catch { $('message').textContent = 'Browser storage is unavailable; settings and history may not persist'; }
+}
+function safeUrl(value, store, image = false) {
+  try {
+    const u = new URL(value, retailers[store].base);
+    const allowed = image ? {
+      amazon: /(^|\.)(media-amazon\.com|amazon\.com)$/, bestbuy: /(^|\.)(bbystatic\.com|bestbuy\.com)$/,
+      walmart: /(^|\.)(walmartimages\.com|walmart\.com)$/, target: /(^|\.)(targetimg1\.com|scene7\.com|target\.com)$/
+    }[store] : { amazon: /(^|\.)amazon\.com$/, bestbuy: /(^|\.)bestbuy\.com$/, walmart: /(^|\.)walmart\.com$/, target: /(^|\.)target\.com$/ }[store];
+    return u.protocol === 'https:' && allowed.test(u.hostname) ? u.href : '';
+  } catch { return ''; }
+}
+function render() {
+  const items = Object.values(state.products).filter(matches), deals = items.filter(p => p.discount >= state.minDiscount);
+  $('dealCount').textContent = deals.length;
+  $('productCount').textContent = items.length;
+  $('lastSuccess').textContent = when(state.lastSuccess);
+  $('lastAttempt').textContent = state.lastScan ? 'Last attempt: ' + when(state.lastScan) : 'waiting for first check';
+  $('status').textContent = state.status;
+  $('keywords').innerHTML = state.searches.map(q => '<span class="chip">' + esc(q) + '</span>').join('');
+  $('scan').disabled = running || !state.stores.length;
+  $('scan').textContent = running ? 'Checking…' : 'Check now';
+  if (!editing) {
+    $('searches').value = state.searches.join(', ');
+    $('threshold').value = state.minDiscount;
+    $('targetStore').value = state.targetStore || ''; 
+    document.querySelectorAll('[name="store"]').forEach(el => el.checked = state.stores.includes(el.value));
+  }
+  $('storeStatus').innerHTML = Object.entries(retailers).map(([id, r]) => {
+    const s = state.storeStatus[id], enabled = state.stores.includes(id);
+    return `<div class="store-status"><div class="store-status-head"><strong>${esc(r.name)}</strong><span class="${s?.kind === 'error' ? 'store-error' : ''}">${!enabled ? 'Off' : esc(s?.label || 'Waiting')}</span></div><p>${esc(!enabled ? 'Not included in checks' : s?.detail || 'Will check on the next scan')}</p><a href="${esc(r.search(state.searches[0] || 'television'))}" target="_blank" rel="noopener noreferrer">Search ${esc(r.name)}</a></div>`;
+  }).join('');
+  const shown = (filter === 'deals' ? deals : items).sort((a, b) => b.price - a.price || b.discount - a.discount || String(b.checkedAt || '').localeCompare(String(a.checkedAt || '')));
+  $('cards').innerHTML = shown.length ? shown.map(p => {
+    const name = retailers[p.store].name, image = p.image && safeUrl(p.image, p.store, true), link = safeUrl(p.url, p.store);
+    return `<article class="card"><div class="photo">${image ? `<img src="${esc(image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<span class="placeholder">Image unavailable</span>'}</div><div class="cardbody"><div class="cardtop"><span class="tag">${p.discount ? esc(p.discount) + '% off' : 'Price found'}</span><span class="muted">${esc(name)}</span></div><div class="cardtitle" title="${esc(p.title)}">${esc(p.title)}</div><div class="prices"><span class="price">${money(p.price)}</span>${p.baseline ? `<span class="old">${money(p.baseline)}</span>` : ''}</div><div class="meta">${esc(p.baselineSource || 'No comparison price yet')}${p.pricingStore ? ' · Store ' + esc(p.pricingStore) : ''}${p.sourceNote ? '<br>' + esc(p.sourceNote) : ''}<br>Checked ${esc(age(p.checkedAt))}</div>${link ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">View at ${esc(name)}</a>` : ''}</div></article>`;
+  }).join('') : `<div class="empty"><h3>${filter === 'deals' ? 'No matching deals yet' : 'No products found yet'}</h3><p>${esc(state.lastSuccess ? 'Try a lower discount threshold or change your searches and stores.' : 'Products appear after a successful check. Each store reports its connection status below.')}</p></div>`;
+}
+function amount(text) {
+  const m = String(text || '').match(/\$\s*([\d,]+(?:\.\d{1,2})?)/);
+  return m ? Number(m[1].replace(/,/g, '')) : null;
+}
+function numeric(value) {
+  if (typeof value === 'number') return Number.isFinite(value) && value > 0 ? value : null;
+  if (typeof value === 'string' && /^\s*[\d,]+(?:\.\d{1,2})?\s*$/.test(value)) return numeric(Number(value.replace(/,/g, '')));
+  return amount(value);
+}
+function pageDocument(html, store) {
+  if (/<title[^>]*>\s*(?:Robot or human|Access denied|Just a moment|Access to this page)/i.test(html) || /validateCaptcha|Enter the characters you see below|automated access to Amazon data/i.test(html)) {
+    const e = Error(retailers[store].name + ' returned a verification or access-denied page'); e.blocked = true; throw e;
+  }
+  const inert = html.replace(/<script\b[\s\S]*?<\/script\s*>/gi, '').replace(/<iframe\b[\s\S]*?<\/iframe\s*>/gi, '').replace(/<link\b[^>]*>/gi, '').replace(/(\s)src\s*=/gi, '$1data-scout-src=').replace(/(\s)srcset\s*=/gi, '$1data-scout-srcset=');
+  return new DOMParser().parseFromString(inert, 'text/html');
+}
+function normalize(store, id, title, price, reference, image, url) {
+  price = numeric(price); reference = numeric(reference);
+  const link = url && safeUrl(url, store);
+  if (!id || !title || !price || price >= 100000 || !link) return null;
+  return { store, id: String(id), title: String(title).replace(/&#34;|&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&amp;/g, '&').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim(), price, listPrice: reference > price ? reference : null, image: image ? safeUrl(image, store, true) : '', url: link };
+}
+function finish(items) {
+  const unique = [...new Map(items.filter(Boolean).map(item => [item.store + ':' + item.id, item])).values()];
+  if (!unique.length) throw Error('No readable prices in the public response; the store may require JavaScript or have changed its layout');
+  return unique;
+}
+function parseAmazon(html) {
+  const doc = pageDocument(html, 'amazon'), items = [];
+  for (const card of doc.querySelectorAll('[data-component-type="s-search-result"][data-asin]')) {
+    const id = card.getAttribute('data-asin'); if (!/^[A-Z0-9]{10}$/i.test(id)) continue;
+    items.push(normalize('amazon', id, card.querySelector('h2')?.textContent, amount(card.querySelector('.a-price:not(.a-text-price) .a-offscreen')?.textContent), amount(card.querySelector('.a-price.a-text-price .a-offscreen')?.textContent), card.querySelector('img.s-image')?.getAttribute('data-scout-src'), 'https://www.amazon.com/dp/' + id));
+  }
+  return finish(items);
+}
+function parseBestBuy(html) {
+  const doc = pageDocument(html, 'bestbuy'), products = new Map(), items = [];
+  for (const script of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)) {
+    if (!script[1].includes('ApolloSSRDataTransport')) continue;
+    const start = script[1].indexOf('.push('), end = script[1].lastIndexOf(')');
+    if (start < 0 || end < start) continue;
+    const json = script[1].slice(start + 6, end).replace(/"(?:[^"\\]|\\.)*"|\bundefined\b/g, value => value === 'undefined' ? 'null' : value);
+    try {
+      walk(JSON.parse(json), p => {
+        if (!p.skuId || p.openBoxCondition != null || !['Product', 'ItemPrice'].includes(p.__typename)) return;
+        const id = String(p.skuId), old = products.get(id) || {}, price = p.__typename === 'ItemPrice' ? p : p.price;
+        products.set(id, {
+          ...old,
+          title: p.name?.short || old.title,
+          image: p.primaryImage?.piscesHref || old.image,
+          url: p.url?.pdp || p.url?.skuSpecificUrl || old.url,
+          price: price?.displayableCustomerPrice ?? price?.customerPrice ?? price?.currentPrice ?? old.price,
+          regular: price?.displayableRegularPrice ?? old.regular
+        });
+      });
+    } catch {}
+  }
+  for (const card of doc.querySelectorAll('.product-list-item[data-product-id],.sku-item')) {
+    const id = card.getAttribute('data-product-id') || card.getAttribute('data-sku-id') || card.querySelector('[data-sku-id]')?.getAttribute('data-sku-id');
+    const link = card.querySelector('a.product-list-item-link,.sku-title a'), p = products.get(id) || {};
+    items.push(normalize('bestbuy', id, p.title || card.querySelector('.product-title')?.textContent || link?.textContent, p.price ?? amount(card.querySelector('.priceView-customer-price span[aria-hidden="true"]')?.textContent), p.regular ?? amount(card.querySelector('.priceView-previous-price')?.textContent), p.image || card.querySelector('img')?.getAttribute('data-scout-src'), p.url || link?.getAttribute('href')));
+  }
+  return finish(items);
+}
+function jsonScripts(html) {
+  const values = [];
+  for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+    if (!/(?:application\/(?:ld\+)?json|__NEXT_DATA__)/i.test(m[1])) continue;
+    try { values.push(JSON.parse(m[2])); } catch {}
+  }
+  return values;
+}
+function walk(value, visit, depth = 0) {
+  if (!value || typeof value !== 'object' || depth > 30) return;
+  visit(value);
+  for (const child of Object.values(value)) if (child && typeof child === 'object') walk(child, visit, depth + 1);
+}
+function parseWalmart(html) {
+  const doc = pageDocument(html, 'walmart'), items = [];
+  for (const json of jsonScripts(html)) walk(json, p => {
+    if (p.usItemId && p.name && p.priceInfo) items.push(normalize('walmart', p.usItemId, p.name, p.priceInfo.currentPrice?.price ?? p.priceInfo.linePrice, p.priceInfo.wasPrice?.price ?? p.priceInfo.wasPrice ?? p.priceInfo.listPrice?.price, p.imageInfo?.thumbnailUrl || p.imageInfo?.allImages?.[0]?.url || p.image, p.canonicalUrl || '/ip/' + p.usItemId));
+  });
+  if (!items.length) for (const card of doc.querySelectorAll('[data-item-id]')) {
+    const title = card.querySelector('[data-automation-id="product-title"]');
+    const price = card.querySelector('[data-automation-id="product-price"]');
+    const ref = price?.textContent.match(/(?:Was|List price)\s*(\$[\d,.]+)/i)?.[1];
+    items.push(normalize('walmart', card.getAttribute('data-item-id'), title?.textContent, amount(price?.textContent.replace(/(?:Was|List price)[\s\S]*/i, '')), amount(ref), card.querySelector('img')?.getAttribute('data-scout-src'), card.querySelector('a[href*="/ip/"]')?.getAttribute('href')));
+  }
+  return finish(items);
+}
+function parseTarget(html) {
+  const doc = pageDocument(html, 'target'), items = [];
+  for (const json of jsonScripts(html)) walk(json, p => {
+    if (p.tcin && p.item?.product_description?.title && p.price?.current_retail) items.push(normalize('target', p.tcin, p.item.product_description.title, p.price.current_retail, p.price.reg_retail, p.item.enrichment?.images?.primary_image_url, p.item.enrichment?.buy_url || '/p/-/A-' + p.tcin));
+    const type = Array.isArray(p['@type']) ? p['@type'] : [p['@type']];
+    if (type.includes('Product') && p.offers) {
+      const offer = Array.isArray(p.offers) ? p.offers[0] : p.offers;
+      if ((!offer.priceCurrency || offer.priceCurrency === 'USD') && offer.price) items.push(normalize('target', p.sku || p.productID || p.url?.match(/A-(\d+)/)?.[1], p.name, offer.price, null, Array.isArray(p.image) ? p.image[0] : p.image, p.url || offer.url));
+    }
+  });
+  if (!items.length) for (const card of doc.querySelectorAll('[data-test="@web/site-top-of-funnel/ProductCardWrapper"],[data-test="product-card"],.ProductCard')) {
+    const link = card.querySelector('[data-test="product-title"],a[href*="/p/"]'), href = link?.getAttribute('href'), id = href?.match(/A-(\d+)/)?.[1];
+    items.push(normalize('target', id, link?.textContent, amount(card.querySelector('[data-test="current-price"]')?.textContent), amount(card.querySelector('[data-test="reg-price"]')?.textContent), card.querySelector('img')?.getAttribute('data-scout-src'), href));
+  }
+  return finish(items);
+}
+function record(items, query, now) {
+  for (const item of items) {
+    const key = item.store + ':' + item.id, old = state.products[key], history = Array.isArray(old?.history) ? old.history : [];
+    const previous = history.filter(x => x.at < state.lastScan).map(x => x.price).filter(x => x > 0).sort((a, b) => a - b);
+    const median = previous.length ? previous[Math.floor(previous.length / 2)] : null;
+    const observed = median > item.price ? median : null, baseline = Math.max(item.listPrice || 0, observed || 0) || null;
+    if (!history.some(x => x.at >= state.lastScan)) history.push({ at: now, price: item.price });
+    state.products[key] = { ...item, query, queries: [...new Set([...(old?.queries || [old?.query].filter(Boolean)), query])], checkedAt: now, baseline, baselineSource: baseline && baseline === item.listPrice ? retailers[item.store].name + ' reference price' : baseline ? 'Previously observed price' : null, discount: baseline ? Math.round((1 - item.price / baseline) * 100) : 0, history: history.slice(-120) };
+  }
+}
+let targetContext = null;
+async function publicPage(url, headers) {
+  const response = await fetch(RELAY + url, { headers, cache: 'no-store', credentials: 'omit', signal: AbortSignal.timeout(18000) });
+  if (!response.ok) { const e = Error('HTTP ' + response.status + ' from the store or relay'); e.blocked = [401,403,429,435].includes(response.status); throw e; }
+  return response.text();
+}
+async function targetSearch(query) {
+  if (!targetContext) {
+    const html = await publicPage(retailers.target.search(query));
+    pageDocument(html, 'target');
+    let apiKey, store;
+    for (const match of html.matchAll(/JSON\.parse\(("(?:[^"\\]|\\.)*")\)/g)) {
+      try {
+        const value = JSON.parse(JSON.parse(match[1]));
+        if (value.services?.redskyAggregations?.apiKey) apiKey = value.services.redskyAggregations.apiKey;
+        if (value.serverLocationVariables?.store_id) store = String(value.serverLocationVariables.store_id);
+      } catch {}
+    }
+    const page = jsonScripts(html).find(value => value.props?.pageProps?.pageContentQuerySSRPreloadVars);
+    const visitor = page?.props.pageProps.pageContentQuerySSRPreloadVars.visitor_id;
+    if (!/^[a-zA-Z0-9]{20,80}$/.test(apiKey || '') || !/^[a-zA-Z0-9-]{16,80}$/.test(visitor || '') || !/^\d{1,6}$/.test(store || '')) throw Error('Target did not supply the public search configuration');
+    targetContext = { apiKey, visitor, store };
+  }
+  const pricingStore = state.targetStore || targetContext.store;
+  const url = new URL('https://redsky.target.com/redsky_aggregations/v1/web/plp_search_v2');
+  for (const [key, value] of Object.entries({ key: targetContext.apiKey, visitor_id: targetContext.visitor, channel: 'WEB', count: '24', offset: '0', keyword: query, pricing_store_id: pricingStore, page: '/s/' + query })) url.searchParams.set(key, value);
+  let data;
+  try { data = JSON.parse(await publicPage(url.href)); } catch (e) { if (e.blocked) throw e; throw Error('Target returned an unreadable search response'); }
+  return parseTargetData(data, pricingStore);
+}
+function parseTargetData(data, pricingStore) {
+  const products = data?.data?.search?.products;
+  if (!Array.isArray(products)) throw Error('Target returned no product data');
+  return finish(products.map(p => {
+    const item = normalize('target', p.tcin, p.item?.product_description?.title, p.price?.current_retail, p.price?.reg_retail, p.item?.enrichment?.image_info?.primary_image?.url || p.item?.enrichment?.images?.primary_image_url, p.item?.enrichment?.buy_url || '/p/-/A-' + p.tcin);
+    return item ? { ...item, pricingStore: String(p.price?.location_id || pricingStore) } : null;
+  }));
+}
+const walmartCategories = [
+  { match: /\b(tv|tvs|television|televisions|oled|qled)\b/i, url: 'https://www.walmart.com/cp/tv-home-theater/1060825', name: 'TV category' },
+  { match: /\b(laptops?|notebooks?|chromebooks?|macbooks?|computers?|pc|tablets?|ram|memory|ddr[345]|ssd|gpu|graphics)\b/i, url: 'https://www.walmart.com/cp/laptops/1089430', name: 'computer category' },
+  { match: /\b(headphones?|earbuds?|airpods?|headsets?)\b/i, url: 'https://www.walmart.com/cp/headphones/1095191', name: 'headphone category' }
+];
+let walmartPages = new Map();
+const walmartHeaders = { Accept: 'text/html', 'Accept-Language': 'en-US,en;q=0.9' };
+function walmartCategory(query) { return walmartCategories.find(category => category.match.test(query)); }
+function matchesWalmartQuery(title, query) {
+  const text = title.toLowerCase().replace(/[^a-z0-9]+/g, ' ');
+  const aliases = {
+    tv: /\b(tv|television)s?\b/, tvs: /\b(tv|television)s?\b/, television: /\b(tv|television)s?\b/, televisions: /\b(tv|television)s?\b/,
+    laptop: /\b(laptop|notebook|chromebook|macbook)s?\b/, laptops: /\b(laptop|notebook|chromebook|macbook)s?\b/,
+    computer: /\b(computer|desktop|laptop|notebook|chromebook|macbook|pc)s?\b/, computers: /\b(computer|desktop|laptop|notebook|chromebook|macbook|pc)s?\b/,
+    headphones: /\b(headphones?|earbuds?|headsets?)\b/, headphone: /\b(headphones?|earbuds?|headsets?)\b/,
+    ram: /\b(ram|memory|ddr[345])\b/, memory: /\b(ram|memory|ddr[345])\b/
+  };
+  const terms = query.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(/\s+/).filter(Boolean);
+  return terms.every(term => aliases[term] ? aliases[term].test(text) : new RegExp('\\b' + term + '(?:s)?\\b').test(text));
+}
+async function walmartSearch(query) {
+  const category = walmartCategory(query);
+  if (!category) return parseWalmart(await publicPage(retailers.walmart.search(query), walmartHeaders));
+  if (!walmartPages.has(category.url)) walmartPages.set(category.url, publicPage(category.url, walmartHeaders).then(parseWalmart));
+  const items = await walmartPages.get(category.url);
+  return items.filter(item => matchesWalmartQuery(item.title, query)).map(item => ({ ...item, sourceNote: 'Walmart ' + category.name + ' · title match' }));
+}
+async function checkStore(id, searches) {
+  let count = 0, successes = 0, errors = [], blocked = false;
+  const r = retailers[id];
+  for (const query of searches) {
+    state.storeStatus[id] = { kind: 'checking', label: 'Checking', detail: query }; render();
+    try {
+      const items = id === 'target' ? await targetSearch(query) : id === 'walmart' ? await walmartSearch(query) : r.parse(await publicPage(r.search(query))); record(items, query, new Date().toISOString()); count += items.length; successes++;
+    } catch (e) {
+      errors.push(e.name === 'TimeoutError' ? 'Request timed out' : e.message || 'Request failed');
+      if (e.blocked) { blocked = true; if (id !== 'walmart') break; }
+    }
+  }
+  state.storeStatus[id] = { kind: errors.length ? 'error' : 'ok', label: errors.length ? count ? 'Partial' : blocked ? 'Blocked' : 'Unavailable' : 'Updated', detail: count + ' prices read. ' + (id === 'walmart' && searches.some(walmartCategory) ? 'Category pages filtered by title. ' : '') + [...new Set(errors)].join(' · '), checkedAt: new Date().toISOString() };
+  render(); return { count, successes, failed: !!errors.length };
+}
+async function scan() {
+  if (running || !state.stores.length) return;
+  running = true; targetContext = null; walmartPages = new Map(); state.lastScan = new Date().toISOString(); state.status = 'Checking selected stores'; render();
+  try {
+    const searches = [...state.searches], stores = [...state.stores];
+    const result = await Promise.all(stores.map(id => checkStore(id, searches)));
+    const count = result.reduce((n, r) => n + r.count, 0), failed = result.filter(r => r.failed).length;
+    if (count) state.lastSuccess = new Date().toISOString();
+    state.status = count + ' prices read' + (failed ? ' · ' + failed + ' store' + (failed === 1 ? '' : 's') + ' need attention' : ' across ' + stores.length + ' stores');
+    if ('Notification' in window && Notification.permission === 'granted') for (const p of Object.values(state.products)) {
+      if (!matches(p) || p.discount < state.minDiscount || p.checkedAt < state.lastScan) continue;
+      const key = p.store + ':' + p.id + ':' + p.price;
+      if (!notified.has(key)) { notified.add(key); try { new Notification('Scout: ' + p.discount + '% off at ' + retailers[p.store].name, { body: p.title + ' · ' + money(p.price) }); } catch {} }
+    }
+  } catch (e) { state.status = 'Check failed: ' + e.message; }
+  finally { running = false; save(); render(); }
+}
+$('settings').addEventListener('input', () => editing = true);
+$('settings').addEventListener('submit', e => {
+  e.preventDefault();
+  const searches = [...new Set($('searches').value.split(',').map(x => x.trim()).filter(x => x && x.length <= 80))].slice(0, 8);
+  const threshold = Number($('threshold').value), stores = [...document.querySelectorAll('[name="store"]:checked')].map(el => el.value).filter(id => retailers[id]);
+  if (!searches.length || !stores.length || !Number.isFinite(threshold) || threshold < 1 || threshold > 95) { $('message').textContent = 'Choose a store, add a search, and set a discount between 1 and 95%'; return; }
+  const targetStore = $('targetStore').value.trim();
+  if (targetStore && !/^\d{1,6}$/.test(targetStore)) { $('message').textContent = 'Use a numeric Target store number, or leave it blank'; return; }
+  state.searches = searches; state.minDiscount = threshold; state.stores = stores; state.targetStore = targetStore; editing = false; save();
+  $('message').textContent = 'Saved for the next check'; render();
+});
+$('scan').onclick = scan;
+$('notify').onclick = async () => {
+  if (!('Notification' in window)) { $('message').textContent = 'This browser does not support notifications'; return; }
+  try { $('notify').textContent = await Notification.requestPermission() === 'granted' ? 'Alerts enabled' : 'Alerts unavailable'; } catch { $('notify').textContent = 'Alerts unavailable'; }
+};
+document.querySelectorAll('[data-filter]').forEach(b => b.onclick = () => { filter = b.dataset.filter; document.querySelectorAll('[data-filter]').forEach(x => { x.classList.toggle('active', x === b); x.setAttribute('aria-pressed', String(x === b)); }); render(); });
+render(); scan(); setInterval(scan, PERIOD);
+
+</script></body></html>

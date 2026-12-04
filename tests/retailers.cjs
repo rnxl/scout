@@ -1,0 +1,56 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const {parseHTML, DOMParser} = require('../.qa/node_modules/linkedom');
+const root = path.resolve(__dirname, '..');
+const html = fs.readFileSync(path.join(root,'index.html'),'utf8');
+const {document} = parseHTML(html);
+const script = html.match(/<script>([\s\S]*)<\/script>/)[1];
+const amazon = '<div data-component-type="s-search-result" data-asin="B012345678"><h2>Example TV</h2><span class="a-price"><span class="a-offscreen">$90.00</span></span><span class="a-price a-text-price"><span class="a-offscreen">$170.00</span></span></div>';
+const bestbuy = fs.readFileSync(path.join(__dirname,'bestbuy.html'),'utf8');
+const targetData = fs.readFileSync(path.join(__dirname,'target.json'),'utf8');
+const config = { services:{redskyAggregations:{apiKey:'TESTKEYONLY12345678901234567890'}}, serverLocationVariables:{store_id:'3991'} };
+const target = '<script>window.config=JSON.parse('+JSON.stringify(JSON.stringify(config))+')</script><script id="__NEXT_DATA__" type="application/json">'+JSON.stringify({props:{pageProps:{pageContentQuerySSRPreloadVars:{visitor_id:'TESTVISITOR12345678901234567890'}}}})+'</script>';
+const storage = new Map([['deal-scout-static-v1',JSON.stringify({searches:['television'],minDiscount:35,products:{}})]]);
+const calls = [];let interval;
+const context = vm.createContext({document,DOMParser,URL,AbortSignal,structuredClone,console,window:{},localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},setInterval:(fn,ms)=>interval=ms,fetch:async(url,options)=>{
+  calls.push({url,options});
+  return {ok:true,text:async()=>url.includes('redsky.target.com')?targetData:url.includes('amazon.com')?amazon:url.includes('bestbuy.com')?bestbuy:url.includes('walmart.com')?'<title>Robot or human?</title>':target};
+}});
+vm.runInContext(script,context);
+setTimeout(()=>{
+  try {
+    const state=vm.runInContext('state',context);
+    assert.equal(interval,60000);
+    assert.equal(vm.runInContext('running',context),false);
+    assert.deepEqual(Array.from(state.searches),['television']);
+    assert.equal(state.storeStatus.amazon.label,'Updated');
+    assert.equal(state.storeStatus.bestbuy.label,'Updated');
+    assert.equal(state.storeStatus.walmart.label,'Blocked');
+    assert.equal(state.storeStatus.target.label,'Updated');
+    assert.equal(state.products['amazon:B012345678'].discount,47);
+    assert(Object.values(state.products).some(p=>p.store==='bestbuy'));
+    const tp=Object.values(state.products).find(p=>p.store==='target');
+    assert(tp);assert.equal(tp.pricingStore,'3991');assert(!tp.title.includes('&#34;'));
+    assert(calls.every(c=>c.options.credentials==='omit'));
+    assert(calls.some(c=>c.url.includes('redsky.target.com')));
+    assert.match(document.getElementById('storeStatus').textContent,/Blocked/);
+    assert.match(document.getElementById('cards').innerHTML,/View at Best Buy/);
+    assert.equal(vm.runInContext('safeUrl("https://target.com.evil.example/p","target")',context),'');
+    context.items=[{store:'walmart',id:'same-id',title:'Walmart test',price:90,listPrice:170,url:'https://www.walmart.com/ip/test/same-id'},{store:'target',id:'same-id',title:'Target test',price:50,listPrice:null,url:'https://www.target.com/p/-/A-123'}];
+    vm.runInContext('record(items,"television",new Date().toISOString())',context);
+    assert.equal(state.products['walmart:same-id'].discount,47);
+    assert.equal(state.products['target:same-id'].baselineSource,null);
+    assert.equal(state.products['target:same-id'].discount,0);
+    document.getElementById('searches').value='camera, television';
+    document.getElementById('threshold').value='50';
+    document.getElementById('targetStore').value='1234';
+    document.querySelectorAll('[name="store"]').forEach(el=>{el.checked=el.value==='target';el.toggleAttribute('checked',el.value==='target')});
+    const {Event}=parseHTML('<html></html>').window;
+    document.getElementById('settings').dispatchEvent(new Event('submit',{cancelable:true}));
+    assert.deepEqual(Array.from(state.stores),['target']);assert.equal(state.targetStore,'1234');assert.equal(state.minDiscount,50);
+    assert(storage.has('scout-multistore-v1'));
+    console.log('PASS: four adapters, Target request, Walmart verification handling, saved-store controls, legacy migration, separate histories, reference labels, safe links, and one-minute schedule');
+  } catch(e) { console.error(e); process.exitCode=1; }
+},100);
